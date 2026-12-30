@@ -15,7 +15,7 @@
 <main id="main" class="in">
 <h1>Rent or buy?</h1>
 <form id="form" autocomplete="off">
-<p class="say">I'm looking in <span class="nb"><input id="zip" aria-label="Zip code" inputmode="numeric" maxlength="5" value="20147"></span> at a home that costs <span class="nb">$<input id="price" aria-label="Home price in dollars" inputmode="decimal"></span> or a rental at <span class="nb">$<input id="rent" aria-label="Monthly rent in dollars" inputmode="decimal"></span> a month. I'd put <span class="nb"><input id="down" aria-label="Down payment, percent of price" inputmode="decimal">%</span> down at a <span class="nb"><input id="rate" aria-label="Mortgage rate, percent a year" inputmode="decimal">%</span> mortgage rate.</p>
+<p class="say">I'm looking in <span class="nb"><input id="zip" aria-label="Zip code" inputmode="numeric" value="20147"></span> at a home that costs <span class="nb">$<input id="price" aria-label="Home price in dollars" inputmode="decimal"></span> or a rental at <span class="nb">$<input id="rent" aria-label="Monthly rent in dollars" inputmode="decimal"></span> a month. I'd put <span class="nb"><input id="down" aria-label="Down payment, percent of price" inputmode="decimal">%</span> down at a <span class="nb"><input id="rate" aria-label="Mortgage rate, percent a year" inputmode="decimal">%</span> mortgage rate.</p>
 <p id="place" class="note" role="status"></p>
 
 <section class="result" aria-label="Result">
@@ -46,7 +46,7 @@
 
 <section class="zips" aria-label="Compare with a nearby zip code">
 <h2>Compare a nearby zip code</h2>
-<div class="pick"><span id="nearby" role="group" aria-label="Nearest zip codes"></span><label>or type one <input id="zip2" inputmode="numeric" maxlength="5"></label></div>
+<div class="pick"><span id="nearby" role="group" aria-label="Nearest zip codes"></span><label>or type one <input id="zip2" inputmode="numeric"></label></div>
 <p id="place2" class="note" role="status"></p>
 <table id="ziptable" class="pair"></table>
 <p id="zipnote" class="note"></p>

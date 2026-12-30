@@ -77,8 +77,11 @@ async function loadZip(zip, keep) {
   try { z = await findZip(zip); } catch { if (lastZip === zip) place.textContent = "The figures for this zip code didn't load. Check your connection and type it again, or type your own price and rent."; return; }
   if (lastZip !== zip) return;
   if (!z) {
-    if (!keep) for (const k of ['ptax', 'ins', 'hs', 'rs']) set(k, suggested(k));
-    place.textContent = `We have no figures for ${zip}. The price and rent have not changed, so type your own. The other settings use national suggestions.`;
+    // Never leave another zip code's price on the page: use the middle values nearby, or our national suggestions.
+    const area = zipCache[zip[0]].filter((r) => r[0].startsWith(zip.slice(0, 3)));
+    const middle = (i) => { const v = area.map((r) => r[i]).sort((a, b) => a - b), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+    if (!keep) for (const [k, i] of [['price', 2], ['rent', 3], ['ptax', 5], ['ins', 6], ['hs', 8], ['rs', 10]]) set(k, area.length ? middle(i) : suggested(k));
+    place.textContent = `We have no figures for ${zip}. ` + (area.length ? `We filled in the middle home price and rent of the zip codes starting ${zip.slice(0, 3)}.` : 'We filled in national suggestions.') + ' Change either to match your own.';
   } else {
     const [, metro, price, rent, hud, ptax, ins, notes, hs, , rs] = z;
     if (!keep) for (const [k, v] of Object.entries({ price, rent, ptax, ins, hs, rs })) set(k, v);
@@ -237,6 +240,12 @@ $('form').addEventListener('input', (e) => {
 });
 $('form').addEventListener('change', (e) => { const k = e.target.id; if (KIND[k] && !Array.isArray(KIND[k])) { const v = parse(k); if (Number.isFinite(v)) set(k, v); } });
 $('more').addEventListener('toggle', draw);
+// A tap on a zip box selects the old zip code, so typing replaces it.
+for (const id of ['zip', 'zip2']) {
+  let fresh = false;
+  $(id).addEventListener('focus', () => { fresh = true; $(id).select(); });
+  $(id).addEventListener('click', () => { if (fresh) $(id).select(); fresh = false; });
+}
 $('reset').onclick = () => { for (const k of KEYS) if (k !== 'price' && k !== 'rent') set(k, suggested(k)); loadZip($('zip').value); };
 new ResizeObserver(() => $('more').open && current && charts(compare(current.q, current.own))).observe($('chart'));
 

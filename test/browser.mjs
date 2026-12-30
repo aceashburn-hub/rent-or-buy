@@ -12,6 +12,12 @@ const H=()=>pg.textContent('#headline');ok(n+' start',(await H())==='Renting win
 ok(n+' sq ft chart shows without a click',await pg.isVisible('#ftchart'));await pg.click('#more summary');await pg.screenshot({path:`/tmp/${n}.png`,fullPage:true});
 ok(n+' no sideways scroll',await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),await pg.evaluate(()=>document.documentElement.scrollWidth));
 {const c=await pg.$$eval('#ftchart span',e=>e.map(x=>x.textContent)),t=k=>pg.$$eval(`#table tbody tr:nth-child(${k}) td`,e=>e.map(x=>x.textContent));const [B,R]=[await t(8),await t(9)];ok(n+' sq ft bars match the table',c.join()===R.flatMap((r,i)=>[r,B[i]]).join(),c.join(' '))}
+if(n==='s'){const P=(z,v)=>pg.waitForFunction(([z,v])=>document.getElementById('zip').value===z&&document.getElementById('price').value===v,[z,v],{timeout:3000}).then(()=>true,()=>false);
+await pg.click('#zip');await pg.keyboard.type('10001',{delay:20});ok(n+' tap and type a new zip replaces price and rent',await P('10001','650,100')&&(await pg.inputValue('#rent'))==='5,640');
+await pg.click('h1');await pg.fill('#price','700000');await pg.click('#zip');await pg.keyboard.type('30309',{delay:20});ok(n+' new zip replaces a typed price',await P('30309','463,200'));
+await pg.fill('#zip','30309-1234');ok(n+' nine-digit zip',await P('30309','463,200'));
+await pg.fill('#zip','94120');ok(n+' zip without figures uses the area',await P('94120','1,414,400')&&(await pg.inputValue('#rent'))==='4,565'&&/starting 941/.test(await pg.textContent('#place')));
+await pg.fill('#zip','20147');await P('20147','800,400')}
 const col=(id,k)=>pg.$$eval(`#${id} tbody tr td:nth-child(${k})`,e=>e.map(x=>x.textContent)),num=t=>+t.replace(/[$,]/g,'');
 for(const id of ['cash','monthly'])for(const k of [2,3]){const c=(await col(id,k)).map(num),t=c.pop();ok(n+` ${id} column ${k} adds up`,Math.abs(c.reduce((a,b)=>a+b,0)-t)<=3,t)}
 ok(n+' break-even',/^Year \d+$/.test(await pg.textContent('#evenyear')),await pg.textContent('#even'));
@@ -37,7 +43,7 @@ await pg.fill('#rent','');ok(n+' empty rent',(await H())==='Check your numbers'&
 await pg.evaluate(()=>{window.botFails=true});await pg.click('#ask');await pg.waitForSelector('#answer p');ok(n+' summary when Claude is missing',(await pg.$$('#answer p')).length===3,await pg.textContent('#askstate'));
 await pg.fill('#rate','6');ok(n+' answer clears on change',(await pg.$$('#answer p')).length===0);
 await pg.fill('#app','0');await pg.fill('#rent','2000');ok(n+' never breaks even',(await pg.textContent('#evenyear'))==='Not in 20 years',await pg.textContent('#eventext'));await pg.fill('#app','3');
-await pg.fill('#zip','00000');await pg.waitForFunction(()=>/no figures/.test(document.getElementById('place').textContent));ok(n+' unknown zip',true,await pg.textContent('#place'));
+await pg.fill('#zip','00000');await pg.waitForFunction(()=>/no figures/.test(document.getElementById('place').textContent)&&document.getElementById('price').value==='450,000');ok(n+' unknown zip',true,await pg.textContent('#place'));
 await pg.fill('#zip','30309');await pg.waitForFunction(()=>/Atlanta/.test(document.getElementById('place').textContent));ok(n+' next zip',true,await pg.inputValue('#price'));await pg.screenshot({path:`/tmp/${n}2.png`,fullPage:true});await pg.click('#reset');await pg.waitForTimeout(300);ok(n+' reset',(await pg.inputValue('#hoa'))==='0'&&(await pg.inputValue('#rate'))==='7.21'&&(await pg.inputValue('#app-slider'))==='3')}
 ok(n+' no page errors',!er.filter(e=>!/404/.test(e)).length,er.join(' | '));if(n==='s')ok(n+' Claude section is hidden while off, and nothing is sent',await pg.isHidden('#claude')&&!calls.some(u=>/challenges|api/.test(u)));
 else{calls.length=0;await pg.goto(U);await pg.waitForFunction(()=>/wins/.test(document.getElementById('headline').textContent));ok(n+' bot check waits for the button',!calls.some(u=>/challenges/.test(u)));

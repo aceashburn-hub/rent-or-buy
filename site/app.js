@@ -221,7 +221,7 @@ $('ask').onclick = async () => {
   } catch (e) {
     if (mine !== asking) return;
     text = standard(f);
-    label = e?.reason === 'limit' ? "Claude has reached its limit for now. Here is the calculator's own summary." : "Claude's explanation isn't available right now. Here is the calculator's own summary.";
+    label = e?.reason === 'limit' ? "Claude has reached its limit for now. Here is the calculator's own summary." : e?.reason === 'check' ? "The check that you are a person didn't finish. Press the button to try again. Here is the calculator's own summary." : "Claude's explanation isn't available right now. Here is the calculator's own summary.";
   }
   if (mine !== asking) return;
   asking = null; $('ask').disabled = !current; $('askstate').textContent = label;

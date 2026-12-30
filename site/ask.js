@@ -10,6 +10,8 @@ const load = () => script ||= new Promise((done, fail) => {
   document.head.append(e);
 });
 
+const say = (text) => { document.getElementById('askstate').textContent = text; };
+
 async function token(signal) {
   await load();
   signal.throwIfAborted();
@@ -18,10 +20,10 @@ async function token(signal) {
   let id, timer;
   try {
     return await new Promise((done, fail) => {
-      timer = setTimeout(() => fail(new Error('bot check')), 120000); // long enough to answer a visible check
+      timer = setTimeout(() => fail(Object.assign(new Error('bot check'), { reason: 'check' })), 120000); // long enough to answer a visible check
       signal.addEventListener('abort', () => fail(signal.reason), { once: true });
       // Nothing shows unless Cloudflare wants the visitor to click.
-      id = window.turnstile.render(place, { sitekey: TURNSTILE_SITE_KEY, appearance: 'interaction-only', callback: done, 'error-callback': () => { fail(new Error('bot check')); return true; } });
+      id = window.turnstile.render(place, { sitekey: TURNSTILE_SITE_KEY, appearance: 'interaction-only', 'before-interactive-callback': () => say('Please tick the box below so we know you are a person.'), callback: (t) => { say('Claude is reading your numbers.'); done(t); }, 'error-callback': () => { fail(new Error('bot check')); return true; } });
     });
   } finally { clearTimeout(timer); if (id) window.turnstile.remove(id); place.remove(); }
 }

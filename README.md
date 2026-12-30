@@ -28,7 +28,7 @@ Only people signed in to the Cloudflare account can open it.
 1. **Wording:** have a lawyer review the disclaimer in `site/about.html` and the notices in `site/index.html`.
 2. **Claude key:** in the Claude Console, make a key in its own workspace with a monthly spending limit. Never put it in a file or a chat.
 3. **Bot check:** in Cloudflare, go to Turnstile and add a widget in Managed mode for `www.vivekbaraya.com`, and for the `workers.dev` address if you test there. Put its site key, which is public, in `site/config.js`.
-4. In the Worker's Settings, under "Variables and Secrets", add two secrets: `ANTHROPIC_API_KEY` and `TURNSTILE_SECRET`.
+4. In the Worker's Settings, under "Variables and Secrets", add two secrets: `ANTHROPIC_API_KEY` and `TURNSTILE_SECRET`. Choose the type Secret, because each deploy removes plain text variables that are not in `wrangler.jsonc`. The Claude key starts with `sk-ant-`.
 5. Test the deployed version privately, including real answers from Claude.
 6. Check that `routes` is in `wrangler.jsonc`, deploy, and remove the Access protection from the Worker. **This makes the page public.**
 7. Open the page, press "Explain my result" and check the answer. Then add the app to the main site with its `npm run add-app`.

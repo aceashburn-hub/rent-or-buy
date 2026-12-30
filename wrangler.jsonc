@@ -10,6 +10,8 @@
     { "pattern": "www.vivekbaraya.com/rent-or-buy", "zone_name": "vivekbaraya.com" },
     { "pattern": "www.vivekbaraya.com/rent-or-buy/*", "zone_name": "vivekbaraya.com" }
   ],
+  // Keep variables added in the Cloudflare dashboard when a new version deploys.
+  "keep_vars": true,
   // The most explanations Claude writes in a day, for all visitors together.
   "vars": { "DAILY_MAX": "50" },
   // At most 4 tries a minute from one address. The ID must differ from other Workers in the account (the main site uses 1001 and 1002).

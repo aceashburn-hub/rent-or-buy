@@ -18,18 +18,24 @@ It runs as its own Cloudflare Worker beside the main site, so nothing in the mai
 3. `npm test` runs every test. It needs Python 3 and Chrome.
 4. `npm run preview` builds the private preview into `dist-preview/`.
 
+## Try the deployed version privately
+Only people signed in to the Cloudflare account can open it.
+1. In Cloudflare, open Workers & Pages > `rent-or-buy` > Access > "Protect this Worker behind Access". Choose "All traffic" and the "Cloudflare account" policy. **Do this first.**
+2. In the Domains tab, turn on the `workers.dev` address. A deploy turns it off again while `workers_dev` is `false` in `wrangler.jsonc`.
+3. Open that address with `/rent-or-buy/` at the end.
+
 ## Launch
 1. **Wording:** have a lawyer review the disclaimer in `site/about.html` and the notices in `site/index.html`.
 2. **Claude key:** in the Claude Console, make a key in its own workspace with a monthly spending limit. Never put it in a file or a chat.
-3. **Bot check:** in Cloudflare, go to Turnstile and add a widget for `www.vivekbaraya.com` in Managed mode. Put its site key, which is public, in `site/config.js`.
-4. `npx wrangler login`, then `npm run deploy`. The `routes` block in `wrangler.jsonc` is still commented out, so this has no public address.
-5. `npx wrangler secret put ANTHROPIC_API_KEY`, then `npx wrangler secret put TURNSTILE_SECRET`.
-6. Uncomment `routes` in `wrangler.jsonc` and run `npm run deploy`. **This makes the page public.**
+3. **Bot check:** in Cloudflare, go to Turnstile and add a widget in Managed mode for `www.vivekbaraya.com`, and for the `workers.dev` address if you test there. Put its site key, which is public, in `site/config.js`.
+4. In the Worker's Settings, under "Variables and Secrets", add two secrets: `ANTHROPIC_API_KEY` and `TURNSTILE_SECRET`.
+5. Test the deployed version privately, including real answers from Claude.
+6. Uncomment `routes` in `wrangler.jsonc`, deploy, and remove the Access protection from the Worker. **This makes the page public.**
 7. Open the page, press "Explain my result" and check the answer. Then add the app to the main site with its `npm run add-app`.
 
-If this repository is ever connected to Cloudflare for automatic deploys, every push to `main` goes live once `routes` is uncommented.
+When this repository is connected to Cloudflare for automatic deploys, every push to `main` goes live once `routes` is uncommented.
 
-To launch without Claude, skip steps 2, 3 and 5. The page then shows its own summary.
+To launch without Claude, skip steps 2, 3 and 4. The page then shows its own summary.
 To turn Claude off later, run `npx wrangler secret delete ANTHROPIC_API_KEY`.
 
 ## Limits on Claude

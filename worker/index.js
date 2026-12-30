@@ -30,7 +30,7 @@ export async function handle(req, env, client, check = fetch) {
   if (!(await env.PER_VISITOR.limit({ key: ip })).success) return reply(429, { reason: 'limit' });
   const form = new FormData(); form.set('secret', env.TURNSTILE_SECRET); form.set('response', String(body.token || '')); form.set('remoteip', ip);
   let human; try { human = await (await check('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form })).json(); } catch { return reply(502, { reason: 'check' }); }
-  if (!human.success || (env.TURNSTILE_HOST && human.hostname !== env.TURNSTILE_HOST)) return reply(403, { reason: 'check' });
+  if (!human.success || human.hostname !== url.hostname) return reply(403, { reason: 'check' });
   const day = new Date().toISOString().slice(0, 10);
   if (!(await env.DAY.get(env.DAY.idFromName('site')).take(day, Number(env.DAILY_MAX)))) return reply(429, { reason: 'limit' });
 

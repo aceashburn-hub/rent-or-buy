@@ -1,0 +1,10 @@
+/rent-or-buy/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+/rent-or-buy/zips/*
+  Cache-Control: public, max-age=86400
+/rent-or-buy/fonts/*
+  Cache-Control: public, max-age=604800

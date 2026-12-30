@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rent or buy?</title>
+<link rel="canonical" href="https://www.vivekbaraya.com/rent-or-buy/">
+<meta property="og:title" content="Rent or buy?"><meta property="og:description" content="See whether renting or buying leaves you with more after 3 to 20 years, for any US zip code."><meta property="og:type" content="website"><meta property="og:url" content="https://www.vivekbaraya.com/rent-or-buy/">
+<meta name="description" content="Fill in one sentence and see whether renting or buying leaves you with more after 3 to 20 years. Free, and nothing you type is saved.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top in"><a class="me" href="https://www.vivekbaraya.com/" aria-label="Vivek Baraya, home">VB</a><nav aria-label="Main"><a href="https://www.vivekbaraya.com/#about">About</a><a href="https://www.vivekbaraya.com/#apps">Apps</a><a href="https://www.vivekbaraya.com/#suggest">Suggest an app</a></nav></header>
+<main id="main" class="in">
+<h1>Rent or buy?</h1>
+<form id="form" autocomplete="off">
+<p class="say">I'm looking in <span class="nb"><input id="zip" aria-label="Zip code" inputmode="numeric" maxlength="5" value="20147"></span> at a home that costs <span class="nb">$<input id="price" aria-label="Home price in dollars" inputmode="decimal"></span> or a rental at <span class="nb">$<input id="rent" aria-label="Monthly rent in dollars" inputmode="decimal"></span> a month. I'd put <span class="nb"><input id="down" aria-label="Down payment, percent of price" inputmode="decimal">%</span> down at a <span class="nb"><input id="rate" aria-label="Mortgage rate, percent a year" inputmode="decimal">%</span> mortgage rate.</p>
+<p id="place" class="note" role="status"></p>
+
+<section class="result" aria-label="Result">
+<div class="stay" role="group" aria-label="How long I stay"><b>If I stay</b><span id="years"></span></div>
+<div class="answer"><div><h2 id="headline" aria-live="polite">&nbsp;</h2>
+<p id="story" class="story"></p></div>
+<div id="even" class="even"><h3>Break-even year</h3><p id="evenyear" class="evenyear"></p><p id="eventext"></p></div></div>
+<div id="bars">
+<div class="bar"><p><b>Net worth if I buy</b><b id="buyNW"></b></p><div><i id="buyBar"></i></div></div>
+<div class="bar rent"><p><b>Net worth if I rent and invest the difference</b><b id="rentNW"></b></p><div><i id="rentBar"></i></div></div>
+</div>
+</section>
+
+<section id="tune" class="tune" aria-label="Main assumptions">
+<h3>Try different assumptions</h3>
+<div id="mainfields" class="grid"></div>
+</section>
+
+<section class="three" aria-label="Costs">
+<div><h3>Cash needed up front</h3><table id="cash" class="pair"></table><p id="cashnote" class="note"></p></div>
+<div><h3>Monthly cash needed, first year</h3><table id="monthly" class="pair"></table><p id="monthnote" class="note"></p></div>
+</section>
+
+<section class="feet" aria-label="Cost per square foot">
+<div class="key"><h3>Monthly cost per square foot, by length of stay</h3><p><b class="kr">Rent</b><b class="kb">Buy</b></p></div>
+<div id="ftchart"></div><p id="ftnote" class="note"></p>
+</section>
+
+<section class="zips" aria-label="Compare with a nearby zip code">
+<h2>Compare a nearby zip code</h2>
+<div class="pick"><span id="nearby" role="group" aria-label="Nearest zip codes"></span><label>or type one <input id="zip2" inputmode="numeric" maxlength="5"></label></div>
+<p id="place2" class="note" role="status"></p>
+<table id="ziptable" class="pair"></table>
+<p id="zipnote" class="note"></p>
+</section>
+
+<details id="more"><summary>See the charts and table</summary>
+<div class="chartbox"><div class="key"><h3>Net worth over 20 years</h3><p><b class="kb">Buy, solid line</b><b class="kr">Rent, dashed line</b></p></div>
+<svg id="chart" role="img" aria-label="Net worth each year when buying and when renting"></svg></div>
+<div class="chartbox"><div class="key"><h3>Monthly cash needed, year by year</h3><p><b class="kb">Buy, solid line</b><b class="kr">Rent, dashed line</b></p></div>
+<svg id="cashchart" role="img" aria-label="Monthly cash needed each year when buying and when renting. The table below has the same figures."></svg></div>
+<div class="scroll"><table id="table"><thead></thead><tbody></tbody></table></div>
+<p class="note">Net worth and monthly cash are in future dollars. Monthly cash is before tax savings and spreads repairs evenly over the year. Cost per square foot counts every payment, the cash used on day one and what it could have earned, minus what you get back at the end.</p>
+</details>
+
+<details id="settings"><summary>More settings: loan, taxes, insurance, fees and growth</summary>
+<div id="fields"></div>
+<button type="button" id="reset" class="btn">Reset all settings</button>
+</details>
+</form>
+<p id="live" class="live" aria-hidden="true" hidden></p>
+
+<section class="claude" aria-label="Explanation by Claude">
+<div><h2>Talk it through with Claude</h2><p>Claude is an AI. It can be wrong, and nobody reviews the explanation before you see it. It describes the result and does not recommend that you buy or rent.</p><p>Pressing the button sends the numbers on this page, without your zip code, to Anthropic, the company that makes Claude.</p></div>
+<div><button type="button" id="ask" class="btn solid">Explain my result</button><p id="askstate" class="state" role="status"></p><div id="botcheck"></div><div id="answer"></div></div>
+</section>
+</main>
+<footer class="in">
+<p><b>For general information only. This is not financial, investment, tax or legal advice. Results are estimates that depend on your entries and on growth rates nobody can know in advance.</b></p>
+<p><a href="about.html">How it works, sources, full disclaimer and privacy</a></p>
+<p>This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau. This product uses the HUD User Data API but is not endorsed or certified by HUD User. This product uses FHFA Data but is neither endorsed nor certified by FHFA.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

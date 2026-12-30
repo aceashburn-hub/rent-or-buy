@@ -1,0 +1,5 @@
+import {facts,problem,standard,prompt} from '../site/explain.js';import {defaults} from '../site/model.js';import fs from 'fs';
+let n=0,bad=0,seen=[];for(const f of fs.readdirSync('site/zips')){const r=JSON.parse(fs.readFileSync('site/zips/'+f));for(const z of [r[0],r[r.length>>1]])for(const y of [3,7,20]){const q={...defaults(),price:z[2],rent:z[3],ptax:z[5],ins:z[6],hs:z[8],rs:z[10]};const F=facts(q,{},y),t=standard(F),p=problem(t,F);n++;if(p){bad++;seen.push([z[0],y,p,t.length])}}}
+console.log('standard text checked',n,'refused',bad,seen.slice(0,5));
+const q={...defaults(),price:800400,rent:3590,ptax:.00841,ins:1321},F=facts(q,{},7),t=standard(F);console.log(prompt(F).length,'chars\n'+t);
+for(const [x,w] of [[t+' You should rent.','advice'],[t+" I'd recommend waiting.",'advice'],[t+' That is $12,345 more.','number'],[t+' The better choice is renting.','advice'],['Short.','length'],[t,'']])console.log(problem(x,F).startsWith(w)&&(w!==''||problem(x,F)==='')?'ok':'FAIL',w||'accepted');

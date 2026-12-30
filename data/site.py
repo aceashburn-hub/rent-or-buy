@@ -3,7 +3,7 @@ Then run near.py and past.py on the same folder."""
 import sys, json, os, collections
 out = collections.defaultdict(list)
 for z, metro, value, growth, hud, census, tax, ins, note, hs, hsrc, rs, rsrc in json.load(open(sys.argv[1])):
-    price = int(round(value * (1 + (growth or 0)), -2))
+    price = int(value * (1 + (growth or 0)) / 100 + 0.5) * 100
     rent = hud or census
     out[z[0]].append([z, metro, price, round(rent), 1 if hud else 0, tax, ins, note, hs, 1 if hsrc.startswith('metro') else 0, rs])
 os.makedirs(sys.argv[2], exist_ok=True)

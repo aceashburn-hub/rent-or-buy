@@ -3,6 +3,7 @@ import { facts, prompt, SYSTEM } from './explain.js';
 const bar = document.createElement('p');
 bar.className = 'preview'; bar.textContent = 'Private preview. Not public yet. The wording is a draft until a lawyer has reviewed it.';
 document.body.prepend(bar);
+export const on = true;
 export async function ask(input, signal) {
   const sample = window.claude && await window.claude.use('sample');
   if (!sample) throw new Error('unavailable');

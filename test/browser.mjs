@@ -3,8 +3,8 @@ import {chromium} from 'playwright-core';
 const U='http://localhost:8799/rent-or-buy/';
 const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--no-proxy-server']});
 const ok=(n,c,x='')=>console.log(c?'ok':'FAIL',n,x);
-for(const [n,w,h] of [['d',1280,900],['m',375,800],['s',320,700]]){const pg=await b.newPage({viewport:{width:w,height:h}});const er=[];pg.on('console',m=>['error','warning'].includes(m.type())&&er.push(m.text()));pg.on('pageerror',e=>er.push(e.message));
-let key='';const calls=[];pg.on('request',r=>calls.push(r.url()));
+await Promise.all([['d',1280,900],['m',375,800],['s',320,700]].map(async([n,w,h])=>{const pg=await b.newPage({viewport:{width:w,height:h}});const er=[];pg.on('console',m=>['error','warning'].includes(m.type())&&er.push(m.text()));pg.on('pageerror',e=>er.push(e.message));
+const key=n==='s'?'':'k';const calls=[];pg.on('request',r=>calls.push(r.url()));
 await pg.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:`export const TURNSTILE_SITE_KEY='${key}';`}));
 await pg.route('https://challenges.cloudflare.com/**',r=>r.fulfill({contentType:'text/javascript',body:"window.turnstile={render(e,o){e.textContent='check';setTimeout(()=>window.botFails?o['error-callback']():o.callback('good'),50);return 'w1'},remove(){window.cleared=(window.cleared||0)+1}}"}));
 await pg.goto(U);await pg.waitForFunction(()=>/wins|even/.test(document.getElementById('headline').textContent)&&document.getElementById('price').value==='800,400');
@@ -34,15 +34,15 @@ await pg.fill('#zip','02139');await pg.waitForFunction(()=>document.getElementBy
 const row=await pg.$$eval('#table tbody tr:nth-child(3) td',t=>t.map(x=>x.textContent));ok(n+' matches the Sheet',row.join()==='-$113,000,-$111,000,-$104,000,-$84,000,$66,000',row.join(' '));
 await pg.click('#years button:nth-child(5)');ok(n+' 20 years',(await H())==='Buying wins by $66,000',await H());
 await pg.fill('#rent','');ok(n+' empty rent',(await H())==='Check your numbers'&&!(await pg.$('#ziptable tr,#cash tr,#monthly tr'))&&await pg.isHidden('#even')&&await pg.isDisabled('#ask'));await pg.fill('#rent','$5,000');ok(n+' typed with symbols',/wins/.test(await H()),await H());
-await pg.click('#ask');await pg.waitForSelector('#answer p');ok(n+' summary when Claude is missing',(await pg.$$('#answer p')).length===3,await pg.textContent('#askstate'));
+await pg.evaluate(()=>{window.botFails=true});await pg.click('#ask');await pg.waitForSelector('#answer p');ok(n+' summary when Claude is missing',(await pg.$$('#answer p')).length===3,await pg.textContent('#askstate'));
 await pg.fill('#rate','6');ok(n+' answer clears on change',(await pg.$$('#answer p')).length===0);
 await pg.fill('#app','0');await pg.fill('#rent','2000');ok(n+' never breaks even',(await pg.textContent('#evenyear'))==='Not in 20 years',await pg.textContent('#eventext'));await pg.fill('#app','3');
 await pg.fill('#zip','00000');await pg.waitForFunction(()=>/no figures/.test(document.getElementById('place').textContent));ok(n+' unknown zip',true,await pg.textContent('#place'));
 await pg.fill('#zip','30309');await pg.waitForFunction(()=>/Atlanta/.test(document.getElementById('place').textContent));ok(n+' next zip',true,await pg.inputValue('#price'));await pg.screenshot({path:`/tmp/${n}2.png`,fullPage:true});await pg.click('#reset');await pg.waitForTimeout(300);ok(n+' reset',(await pg.inputValue('#hoa'))==='0'&&(await pg.inputValue('#rate'))==='7.21'&&(await pg.inputValue('#app-slider'))==='3')}
-ok(n+' no page errors',!er.filter(e=>!/404/.test(e)).length,er.join(' | '));if(n!=='s'){ok(n+' nothing goes to Cloudflare or the server while Claude is off',!calls.some(u=>/challenges|api/.test(u)));
-key='k';await pg.goto(U);await pg.waitForFunction(()=>/wins/.test(document.getElementById('headline').textContent));ok(n+' bot check waits for the button',!calls.some(u=>/challenges/.test(u)));
+ok(n+' no page errors',!er.filter(e=>!/404/.test(e)).length,er.join(' | '));if(n==='s')ok(n+' Claude section is hidden while off, and nothing is sent',await pg.isHidden('#claude')&&!calls.some(u=>/challenges|api/.test(u)));
+else{calls.length=0;await pg.goto(U);await pg.waitForFunction(()=>/wins/.test(document.getElementById('headline').textContent));ok(n+' bot check waits for the button',!calls.some(u=>/challenges/.test(u)));
 await pg.click('#ask');await pg.waitForSelector('#answer p');ok(n+' answer from the server',/Written by Claude/.test(await pg.textContent('#askstate')),await pg.textContent('#askstate'));ok(n+' bot check is cleared away',(await pg.textContent('#botcheck'))===''&&await pg.evaluate(()=>window.cleared===1));
 await pg.evaluate(()=>{window.botFails=true});await pg.click('#ask');await pg.waitForFunction(()=>/own summary/.test(document.getElementById('askstate').textContent));ok(n+' failed bot check shows the summary',(await pg.$$('#answer p')).length===3);
 await pg.click('footer a');await pg.waitForSelector('.doc h1');ok(n+' about page',/About/.test(await pg.textContent('h1')),pg.url());await pg.click('nav a');await pg.waitForSelector('#headline');ok(n+' back to the calculator',pg.url()===U,pg.url())}
-await pg.close()}
+await pg.close()}));
 await b.close();process.exit()

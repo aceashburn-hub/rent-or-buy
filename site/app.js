@@ -1,5 +1,5 @@
 import { YEARS, INPUTS, GROWTH, defaults, compare } from './model.js';
-import { ask, boot } from './ask.js';
+import { on, ask, boot } from './ask.js';
 import { usd, near, side, facts, standard, problem } from './explain.js';
 
 const $ = (id) => document.getElementById(id);
@@ -204,6 +204,7 @@ function chart(id, ys, rentKey, buyKey) {
 }
 
 // ---- Claude
+$('claude').hidden = !on;
 function clearAnswer() { if (asking) { asking.abort(); asking = null; } $('answer').replaceChildren(); $('askstate').textContent = ''; }
 $('ask').onclick = async () => {
   if (!current) return;

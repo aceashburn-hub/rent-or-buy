@@ -3,13 +3,13 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./site", "base_path": "/rent-or-buy", "run_worker_first": ["/rent-or-buy/api/*"] },
-  // LAUNCH: the page is public once the "routes" block below is uncommented and deployed. Until then a deploy has no public address.
   "workers_dev": false,
   "preview_urls": false,
-  // "routes": [
-  //   { "pattern": "www.vivekbaraya.com/rent-or-buy", "zone_name": "vivekbaraya.com" },
-  //   { "pattern": "www.vivekbaraya.com/rent-or-buy/*", "zone_name": "vivekbaraya.com" }
-  // ],
+  // The public address. Cloudflare sends these paths here and everything else to the main site.
+  "routes": [
+    { "pattern": "www.vivekbaraya.com/rent-or-buy", "zone_name": "vivekbaraya.com" },
+    { "pattern": "www.vivekbaraya.com/rent-or-buy/*", "zone_name": "vivekbaraya.com" }
+  ],
   // The most explanations Claude writes in a day, for all visitors together.
   "vars": { "DAILY_MAX": "50" },
   // At most 4 tries a minute from one address. The ID must differ from other Workers in the account (the main site uses 1001 and 1002).

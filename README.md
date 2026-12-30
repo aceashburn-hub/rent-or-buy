@@ -1,6 +1,6 @@
 # Rent or buy calculator
 
-The page for www.vivekbaraya.com/rent-or-buy/. **It is not live yet.** Follow "Launch" to publish it.
+The page for www.vivekbaraya.com/rent-or-buy/. The public address is the `routes` block in `wrangler.jsonc`. Claude's section stays hidden until `site/config.js` has a site key.
 
 It runs as its own Cloudflare Worker beside the main site, so nothing in the main site's code changes. Needs Node 22 or newer.
 
@@ -30,12 +30,12 @@ Only people signed in to the Cloudflare account can open it.
 3. **Bot check:** in Cloudflare, go to Turnstile and add a widget in Managed mode for `www.vivekbaraya.com`, and for the `workers.dev` address if you test there. Put its site key, which is public, in `site/config.js`.
 4. In the Worker's Settings, under "Variables and Secrets", add two secrets: `ANTHROPIC_API_KEY` and `TURNSTILE_SECRET`.
 5. Test the deployed version privately, including real answers from Claude.
-6. Uncomment `routes` in `wrangler.jsonc`, deploy, and remove the Access protection from the Worker. **This makes the page public.**
+6. Check that `routes` is in `wrangler.jsonc`, deploy, and remove the Access protection from the Worker. **This makes the page public.**
 7. Open the page, press "Explain my result" and check the answer. Then add the app to the main site with its `npm run add-app`.
 
-When this repository is connected to Cloudflare for automatic deploys, every push to `main` goes live once `routes` is uncommented.
+When this repository is connected to Cloudflare for automatic deploys, every push to `main` goes live.
 
-To launch without Claude, skip steps 2, 3 and 4. The page then shows its own summary.
+To launch without Claude, skip steps 2, 3 and 4. The page then hides the Claude section.
 To turn Claude off later, run `npx wrangler secret delete ANTHROPIC_API_KEY`.
 
 ## Limits on Claude

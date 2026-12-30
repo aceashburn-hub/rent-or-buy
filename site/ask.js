@@ -1,6 +1,7 @@
 // Gets the explanation from the server in worker/. The bot check loads only when a visitor presses the button.
 import { TURNSTILE_SITE_KEY } from './config.js';
 
+export const on = !!TURNSTILE_SITE_KEY;
 let script;
 const load = () => script ||= new Promise((done, fail) => {
   const e = Object.assign(document.createElement('script'), { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit' });
@@ -26,7 +27,6 @@ async function token(signal) {
 }
 
 export async function ask(input, signal) {
-  if (!TURNSTILE_SITE_KEY) throw Object.assign(new Error(), { reason: 'off' });
   const body = JSON.stringify({ ...input, token: await token(signal) });
   const res = await fetch('api/explain', { method: 'POST', signal, headers: { 'content-type': 'application/json' }, body });
   const out = await res.json();
